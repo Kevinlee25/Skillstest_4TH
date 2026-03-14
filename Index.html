@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Account Creation</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: lightblue;
+    text-align: center;
+    padding-top: 100px;
+}
+
+div{
+    background-color: white;
+    width: 250px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+button{
+    margin-top: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div>
+
+<h3>Create Account</h3>
+
+<input type="text" id="user" placeholder="Username"><br><br>
+
+<input type="password" id="pass" placeholder="Password"><br><br>
+
+<button onclick="check()">Sign Up</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+function check(){
+
+var username = document.getElementById("user").value;
+var password = document.getElementById("pass").value;
+
+if(username.length < 7){
+    document.getElementById("msg").innerHTML = "Username must be at least 7 characters";
+}
+
+else if(password.length < 10){
+    document.getElementById("msg").innerHTML = "Password must be at least 10 characters";
+}
+
+else if(!/[a-zA-Z]/.test(password)){
+    document.getElementById("msg").innerHTML = "Password needs a letter";
+}
+
+else if(!/[0-9]/.test(password)){
+    document.getElementById("msg").innerHTML = "Password needs a number";
+}
+
+else{
+    document.getElementById("msg").innerHTML = "Account Created!";
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
